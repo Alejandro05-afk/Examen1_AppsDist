@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+
+  servidor:
+    build: ./servidor
+    container_name: servidor_xmlrpc
+    ports:
+      - "8000:8000"
+
+  cliente:
+    build: ./cliente
+    container_name: cliente_xmlrpc
+    stdin_open: true
+    tty: true
+    depends_on:
+      - servidor
